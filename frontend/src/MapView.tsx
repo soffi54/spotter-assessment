@@ -1,6 +1,7 @@
 import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource } from "maplibre-gl";
 import type { Feature, FeatureCollection, Point } from "geojson";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { useEffect, useMemo, useRef } from "react";
 import { LEVEL_COLORS, LEVEL_NAMES, type Heatmap, type Route } from "./types";
 
@@ -12,6 +13,9 @@ interface Props {
   showHeat: boolean;
   onSelect: (i: number) => void;
 }
+
+// Vite does not resolve maplibre v6's internal worker URL in production builds.
+maplibregl.setWorkerUrl(workerUrl);
 
 const EMPTY: FeatureCollection = { type: "FeatureCollection", features: [] };
 const levelColor: maplibregl.ExpressionSpecification = [
